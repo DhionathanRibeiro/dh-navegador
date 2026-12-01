@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data: https: http:; style-src 'self' 'unsafe-inline'">
+  <title>DH Navegador</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Três ilhas penduradas na borda de cima: navegação, abas, menu + botões da janela -->
+  <header class="bar drag">
+    <div class="island left">
+      <button class="icon-btn" id="btnBack" title="Voltar (Alt+←)"></button>
+      <button class="icon-btn" id="btnForward" title="Avançar (Alt+→)"></button>
+      <button class="icon-btn" id="btnReload" title="Recarregar (F5)"></button>
+    </div>
+    <div class="center">
+      <div class="island mid" id="mid">
+        <div class="mid-tabs">
+          <div class="tabs-wrap">
+            <span class="glider" id="glider"></span>
+            <ul class="tabs" id="tabList"></ul>
+          </div>
+          <button class="icon-btn" id="btnNewTab" title="Nova aba (Ctrl+T)"></button>
+        </div>
+        <!-- Buscar na página: a ilha do meio vira a caixa de busca -->
+        <div class="find" id="find" hidden>
+          <span class="find-ic"></span>
+          <input id="findInput" type="text" spellcheck="false" placeholder="Buscar na página">
+          <span class="find-count" id="findCount"></span>
+          <button class="icon-btn" id="findPrev" title="Anterior (Shift+Enter)"></button>
+          <button class="icon-btn" id="findNext" title="Próximo (Enter)"></button>
+          <button class="icon-btn" id="findClose" title="Fechar (Esc)"></button>
+        </div>
+      </div>
+    </div>
+    <div class="island right">
+      <div class="stretch" id="perm"><div class="stretch-in" id="permIn"></div></div>
+      <div class="stretch" id="toast"><div class="stretch-in" id="toastIn"></div></div>
+      <button class="icon-btn dl-btn" id="btnDl" title="Downloads (Ctrl+J)" hidden></button>
+      <button class="icon-btn" id="btnMenu" title="Mais opções"></button>
+    </div>
+  </header>
+
+  <section class="content" id="content">
+    <img class="snap" id="snap" alt="" hidden>
+    <div class="ntp" id="ntp" hidden>
+      <div class="ntp-private" id="ntpPrivate" hidden></div>
+      <div class="ntp-search-wrap">
+        <label class="ntp-search">
+          <span class="search-ic"></span>
+          <input id="ntpSearch" type="text" spellcheck="false" autocomplete="off">
+        </label>
+        <ul class="sugg ntp-sugg" id="ntpSugg" hidden></ul>
+      </div>
+      <div class="ntp-favs" id="ntpFavs"></div>
+    </div>
+  </section>
+
+  <div class="cmd" id="cmd" hidden>
+    <div class="cmd-panel">
+      <label class="cmd-box">
+        <span class="cmd-ic" id="cmdIc"></span>
+        <input id="address" type="text" spellcheck="false" autocomplete="off" placeholder="Pesquise ou digite um endereço">
+        <button class="icon-btn star" id="btnStar" title="Favoritar (Ctrl+D)"></button>
+      </label>
+      <ul class="sugg" id="cmdSugg" hidden></ul>
+    </div>
+  </div>
+
+  <div class="menu" id="menu" hidden></div>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="modal" id="modal"></div>
+  </div>
+
+  <div class="intro-host" id="intro"></div>
+
+  <script src="../node_modules/react/umd/react.production.min.js"></script>
+  <script src="../node_modules/react-dom/umd/react-dom.production.min.js"></script>
+  <script src="icons.js"></script>
+  <script src="intro.js"></script>
+  <script src="app.js"></script>
+  <script src="extras.js"></script>
+</body>
+</html>
